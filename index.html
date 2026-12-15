@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giáng Sinh Vui Vẻ Nhé Anh Tẹ! 🎄🧧</title>
+  <title>Anh Tẹ Dáng Sinh dui dẻ 🎄🧧</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
 
@@ -17,6 +17,17 @@
       flex-direction: column;
       align-items: center;
       position: relative;
+    }
+
+    body.shake {
+      animation: screenShake 0.38s ease-in-out;
+    }
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-7px, 5px); }
+      40% { transform: translate(7px, -5px); }
+      60% { transform: translate(-5px, -4px); }
+      80% { transform: translate(5px, 4px); }
     }
 
     body::before {
@@ -163,6 +174,49 @@
     .dish-name { font-weight: 800; font-size: 0.96rem; color: #ffe699; }
     .dish-note { font-size: 0.74rem; color: #ffb3c1; margin-top: 2px; }
 
+    /* Boss khổng lồ xuất hiện giữa màn hình */
+    #giant-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    .giant-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.8));
+      animation: bossAppear 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .giant-caption {
+      background: #fff3b0;
+      color: #5c0914;
+      border: 3px solid #d90429;
+      border-radius: 18px;
+      padding: 8px 18px;
+      font-size: clamp(1rem, 3.8vw, 1.35rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      max-width: 88vw;
+    }
+
+    @keyframes bossAppear {
+      0%   { opacity: 0; transform: scale(0.1) rotate(-18deg); }
+      14%  { opacity: 1; transform: scale(1.14) rotate(5deg); }
+      22%  { opacity: 1; transform: scale(0.96) rotate(-3deg); }
+      30%  { opacity: 1; transform: scale(1.03) rotate(2deg); }
+      55%  { opacity: 1; transform: scale(1) rotate(-2deg); }
+      78%  { opacity: 1; transform: scale(1.04) rotate(2deg); }
+      100% { opacity: 0; transform: scale(0.05) rotate(25deg); }
+    }
+
     /* Đàn chó mèo chạy dưới sàn */
     #pet-floor {
       position: fixed;
@@ -255,10 +309,11 @@
   <div class="lantern" style="top:36%; right:5%; animation-delay:1s;">🍊</div>
 
   <div id="rain-box"></div>
-  <div id="toast">🎄 Chúc mừng Giáng Sinh anh Tẹ!</div>
+  <div id="giant-stage"></div>
+  <div id="toast">🎄 Anh Tẹ Dáng Sinh dui dẻ!</div>
 
   <header>
-    <h1>Giáng Sinh Vui Vẻ Nhé Anh Tẹ! 🎄🧧</h1>
+    <h1>Anh Tẹ Dáng Sinh dui dẻ 🎄🧧</h1>
   </header>
 
   <!-- Cây thông trắng xoay 3D -->
@@ -289,7 +344,7 @@
   <!-- 3 Nút điều khiển -->
   <div class="controls">
     <button id="spin-btn" onclick="toggleSpin()">😌 Xoay: Chill Chill</button>
-    <button onclick="zoomies()">🐾 Thả Đàn Boss Chạy Loạn</button>
+    <button onclick="summonGiantBoss()">🦖 Boss khổng lồ hiện ra</button>
     <button id="music-btn" onclick="toggleMusic()">🎶 Nhạc: Tắt</button>
   </div>
 
@@ -309,7 +364,7 @@
           <circle cx="39" cy="43" r="5.5" fill="#7209b7" stroke="#ffd166" stroke-width="1.5"/>
         </svg>
         <div class="dish-name">Bún Đậu</div>
-        <div class="dish-note">Full topping mắm tôm</div>
+        <div class="dish-note">Đừng ăn mắm tôm nhá</div>
       </div>
 
       <!-- Bún Bò Huế -->
@@ -338,7 +393,7 @@
           <rect x="47" y="25" width="13" height="9" rx="4" transform="rotate(-35 53 29)" fill="#bb3e03" stroke="#fcbf49" stroke-width="1.5"/>
         </svg>
         <div class="dish-name">Thịt Nướng</div>
-        <div class="dish-note">Thơm lừng xém cạnh</div>
+        <div class="dish-note">Ăn kèm tí bia</div>
       </div>
 
       <!-- Cà Phê -->
@@ -351,7 +406,7 @@
           <line x1="47" y1="5" x2="39" y2="40" stroke="#e63946" stroke-width="3" stroke-linecap="round"/>
         </svg>
         <div class="dish-name">Cà Phê</div>
-        <div class="dish-note">Tỉnh táo yêu em</div>
+        <div class="dish-note">Tỉnh táo kiếm chiện tí</div>
       </div>
     </div>
   </section>
@@ -400,10 +455,107 @@
       toast(w[Math.floor(Math.random() * w.length)]);
     }
 
-    // 2. MƯA ĐỒ ĂN KHI CHỌN MÓN
+    // 2. BOSS KHỔNG LỒ HIỆN RA GIỮA MÀN HÌNH RỒI BIẾN MẤT
+    const GIANT_BOSSES = [
+      {
+        caption: "🐶 BOSS GOLDEN KHỔNG LỒ: GÂU!! HÔM NAY AI CHIỀU EM NHẤT?!",
+        svg: `
+          <svg style="width:min(310px,82vw);height:auto;" viewBox="0 0 240 220">
+            <circle cx="120" cy="115" r="95" fill="rgba(255,209,102,0.22)" />
+            <ellipse cx="48" cy="115" rx="24" ry="48" transform="rotate(14 48 115)" fill="#d48c2a" stroke="#6f3718" stroke-width="4"/>
+            <ellipse cx="192" cy="115" rx="24" ry="48" transform="rotate(-14 192 115)" fill="#d48c2a" stroke="#6f3718" stroke-width="4"/>
+            <circle cx="120" cy="112" r="72" fill="#f6bd60" stroke="#8c4a19" stroke-width="4"/>
+            <ellipse cx="120" cy="134" rx="40" ry="30" fill="#ffe599"/>
+            <circle cx="92" cy="96" r="10" fill="#1d1e2c"/>
+            <circle cx="89" cy="92" r="3.5" fill="#fff"/>
+            <circle cx="148" cy="96" r="10" fill="#1d1e2c"/>
+            <circle cx="145" cy="92" r="3.5" fill="#fff"/>
+            <ellipse cx="120" cy="122" rx="14" ry="10" fill="#2b2d42"/>
+            <path d="M104,142 Q120,188 136,142 Z" fill="#ff5d8f" stroke="#9e0b1c" stroke-width="3"/>
+            <line x1="120" y1="143" x2="120" y2="164" stroke="#c9184a" stroke-width="2.5"/>
+            <polygon points="92,46 125,8 150,48" fill="#d90429" stroke="#ffd166" stroke-width="3"/>
+            <rect x="88" y="42" width="66" height="12" rx="6" fill="#fff"/>
+            <circle cx="125" cy="8" r="8" fill="#fff"/>
+          </svg>`
+      },
+      {
+        caption: "🌭 BOSS DACHSHUND KHỔNG LỒ: CHÂN NGẮN NHƯNG CHIẾM HẾT MÀN HÌNH!",
+        svg: `
+          <svg style="width:min(360px,92vw);height:auto;" viewBox="0 0 340 185">
+            <path d="M292,100 Q328,65 322,42" stroke="#582f0e" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <rect x="92" y="132" width="18" height="32" rx="9" fill="#7f4f24" stroke="#3d1e0d" stroke-width="3"/>
+            <rect x="122" y="132" width="18" height="32" rx="9" fill="#582f0e" stroke="#3d1e0d" stroke-width="3"/>
+            <rect x="235" y="132" width="18" height="32" rx="9" fill="#7f4f24" stroke="#3d1e0d" stroke-width="3"/>
+            <rect x="262" y="132" width="18" height="32" rx="9" fill="#582f0e" stroke="#3d1e0d" stroke-width="3"/>
+            <rect x="75" y="82" width="225" height="60" rx="30" fill="#6f3718" stroke="#3d1e0d" stroke-width="4"/>
+            <path d="M105,136 L265,136" stroke="#e9c46a" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="78" cy="78" r="38" fill="#6f3718" stroke="#3d1e0d" stroke-width="4"/>
+            <ellipse cx="38" cy="88" rx="28" ry="17" fill="#a45a2a" stroke="#3d1e0d" stroke-width="3.5"/>
+            <circle cx="15" cy="84" r="8" fill="#111"/>
+            <rect x="46" y="62" width="24" height="15" rx="4" fill="#111" stroke="#ffd166" stroke-width="2"/>
+            <rect x="75" y="62" width="24" height="15" rx="4" fill="#111" stroke="#ffd166" stroke-width="2"/>
+            <line x1="70" y1="68" x2="75" y2="68" stroke="#ffd166" stroke-width="3"/>
+            <ellipse cx="98" cy="92" rx="15" ry="34" transform="rotate(-10 98 92)" fill="#4a220d" stroke="#2b1205" stroke-width="3"/>
+          </svg>`
+      },
+      {
+        caption: "🐱 BOSS MÈO CHÂN THẤP KHỔNG LỒ: MEO!! ĐƯA CÀ PHÊ ĐÂY ANH TẸ!",
+        svg: `
+          <svg style="width:min(310px,82vw);height:auto;" viewBox="0 0 240 220">
+            <circle cx="120" cy="118" r="92" fill="rgba(255,209,102,0.22)" />
+            <polygon points="52,78 66,22 104,58" fill="#f4a261" stroke="#8c4a19" stroke-width="4"/>
+            <polygon points="188,78 174,22 136,58" fill="#fff8f0" stroke="#8c4a19" stroke-width="4"/>
+            <ellipse cx="120" cy="115" rx="78" ry="66" fill="#fff8f0" stroke="#8c4a19" stroke-width="4"/>
+            <path d="M54,90 Q86,62 114,88 Q82,102 54,90 Z" fill="#f4a261"/>
+            <circle cx="88" cy="110" r="15" fill="#1d1e2c"/>
+            <circle cx="83" cy="104" r="5.5" fill="#fff"/>
+            <circle cx="93" cy="114" r="2.5" fill="#fff"/>
+            <circle cx="152" cy="110" r="15" fill="#1d1e2c"/>
+            <circle cx="147" cy="104" r="5.5" fill="#fff"/>
+            <circle cx="157" cy="114" r="2.5" fill="#fff"/>
+            <polygon points="113,126 127,126 120,135" fill="#ff758f"/>
+            <path d="M104,138 Q112,147 120,136 Q128,147 136,138" fill="none" stroke="#582f0e" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="30" y1="120" x2="66" y2="124" stroke="#8d99ae" stroke-width="3"/>
+            <line x1="32" y1="134" x2="66" y2="132" stroke="#8d99ae" stroke-width="3"/>
+            <line x1="174" y1="124" x2="210" y2="120" stroke="#8d99ae" stroke-width="3"/>
+            <line x1="174" y1="132" x2="208" y2="134" stroke="#8d99ae" stroke-width="3"/>
+            <rect x="74" y="168" width="24" height="26" rx="12" fill="#fff8f0" stroke="#8c4a19" stroke-width="4"/>
+            <rect x="142" y="168" width="24" height="26" rx="12" fill="#fff8f0" stroke="#8c4a19" stroke-width="4"/>
+          </svg>`
+      }
+    ];
+
+    let giantTimer = null;
+    let lastBossIdx = -1;
+
+    function summonGiantBoss() {
+      const stage = document.getElementById("giant-stage");
+      stage.innerHTML = "";
+      clearTimeout(giantTimer);
+
+      let idx = Math.floor(Math.random() * GIANT_BOSSES.length);
+      if (idx === lastBossIdx) idx = (idx + 1) % GIANT_BOSSES.length;
+      lastBossIdx = idx;
+
+      const boss = GIANT_BOSSES[idx];
+      const card = document.createElement("div");
+      card.className = "giant-card";
+      card.innerHTML = `<div class="giant-caption">${boss.caption}</div>${boss.svg}`;
+      stage.appendChild(card);
+
+      document.body.classList.remove("shake");
+      void document.body.offsetWidth;
+      document.body.classList.add("shake");
+
+      giantTimer = setTimeout(() => {
+        stage.innerHTML = "";
+      }, 3000);
+    }
+
+    // 3. MƯA ĐỒ ĂN KHI CHỌN MÓN
     const FOODS = {
       bundau: {
-        msg: "🥢 Chốt đơn Bún Đậu! Mưa đậu rán & bún lá đổ bộ cho anh Tẹ!",
+        msg: "🥢 Chốt đơn Bún Đậu! Nhớ dặn quán đừng ăn mắm tôm nhá anh Tẹ!",
         items: ["🥢", "🥬", "🧈", "🥒", `<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#e9c46a"/><ellipse cx="20" cy="20" rx="13" ry="10" fill="#2b9348"/><rect x="12" y="13" width="7" height="6" fill="#fff"/><rect x="21" y="13" width="7" height="6" fill="#f77f00"/><circle cx="20" cy="25" r="4" fill="#7209b7"/></svg>`]
       },
       bunbo: {
@@ -411,11 +563,11 @@
         items: ["🍜", "🥩", "🌶️", "🌿", `<svg width="34" height="34" viewBox="0 0 40 40"><path d="M5,16 Q5,34 20,34 Q35,34 35,16 Z" fill="#d90429" stroke="#ffd166" stroke-width="2"/><ellipse cx="20" cy="16" rx="15" ry="5" fill="#e85d04"/></svg>`]
       },
       thitnuong: {
-        msg: "🍖 Chốt đơn Thịt Nướng! Xiên thịt xém cạnh thơm phức đây anh ơi!",
-        items: ["🍖", "🍢", "🥩", "🔥", `<svg width="34" height="34" viewBox="0 0 40 40"><line x1="6" y1="34" x2="34" y2="6" stroke="#ffd166" stroke-width="3"/><rect x="13" y="17" width="11" height="8" rx="3" transform="rotate(-45 18 21)" fill="#bb3e03"/></svg>`]
+        msg: "🍖 Chốt đơn Thịt Nướng! Làm thêm vài lon bia nữa là hết bài!",
+        items: ["🍖", "🍢", "🍺", "🔥", `<svg width="34" height="34" viewBox="0 0 40 40"><line x1="6" y1="34" x2="34" y2="6" stroke="#ffd166" stroke-width="3"/><rect x="13" y="17" width="11" height="8" rx="3" transform="rotate(-45 18 21)" fill="#bb3e03"/></svg>`]
       },
       caphe: {
-        msg: "🧋 Chốt đơn Cà Phê! Nạp năng lượng yêu đời cho anh Tẹ nè!",
+        msg: "🧋 Chốt đơn Cà Phê! Uống xong tỉnh táo kiếm chiện tí nào!",
         items: ["🧋", "☕", "🧊", "🤎", `<svg width="32" height="34" viewBox="0 0 36 40"><polygon points="10,7 26,7 24,35 12,35" fill="#582f0e" stroke="#ffd166" stroke-width="2"/><polygon points="11.5,27 24.5,27 24,35 12,35" fill="#fff3b0"/></svg>`]
       }
     };
@@ -441,7 +593,7 @@
       }
     }
 
-    // 3. CHÓ GOLDEN, DACHSHUND & MÈO CHÂN THẤP CHẠY LOẠN
+    // 4. CHÓ GOLDEN, DACHSHUND & MÈO CHÂN THẤP CHẠY DƯỚI SÀN
     const BREEDS = [
       {
         quotes: ["Gâu gâu! Yêu anh Tẹ nhất 💛", "Cho Golden ăn ké với anh ơi!", "Noel vui vẻ nha anh Tẹ 🐾"],
@@ -459,7 +611,6 @@
 
     const floor = document.getElementById("pet-floor");
     const pets = [];
-    let boost = 1;
 
     function addPet(i) {
       const b = BREEDS[i % BREEDS.length];
@@ -491,15 +642,7 @@
 
     for (let i = 0; i < 6; i++) addPet(i);
 
-    function zoomies() {
-      boost = 2.6;
-      if (pets.length < 9) { addPet(pets.length); addPet(pets.length + 1); }
-      pets.forEach((p, idx) => { p.jv = 7 + (idx % 5); });
-      toast("🐾 Đàn Golden, Dachshund & Mèo chân thấp đang chạy loạn!");
-      setTimeout(() => { boost = 1; }, 4500);
-    }
-
-    // 4. THÔNG BÁO NỔI
+    // 5. THÔNG BÁO NỔI
     let tmr;
     function toast(msg) {
       const t = document.getElementById("toast");
@@ -509,9 +652,8 @@
       tmr = setTimeout(() => t.classList.remove("show"), 3000);
     }
 
-    // 5. NHẠC JINGLE BELLS (TƯƠNG THÍCH CẢ ĐIỆN THOẠI & MÁY TÍNH)
+    // 6. NHẠC JINGLE BELLS
     let ctx = null, playing = false, songTmr = null, step = 0;
-    // Giai điệu Jingle Bells (tần số Hz, 0 = nghỉ)
     const jingle = [
       659,659,659,0, 659,659,659,0, 659,784,523,587,659,0,0,0,
       698,698,698,698, 698,659,659,659, 659,587,587,659,587,0,784,0
@@ -572,7 +714,7 @@
 
       const maxX = window.innerWidth - 80;
       for (const p of pets) {
-        p.x += p.dir * p.spd * boost;
+        p.x += p.dir * p.spd;
         if (p.x <= 4) { p.x = 4; p.dir = 1; }
         else if (p.x >= maxX) { p.x = maxX; p.dir = -1; }
         if (p.jy > 0 || p.jv !== 0) {
@@ -580,7 +722,7 @@
           p.jv -= 0.85;
           if (p.jy <= 0) { p.jy = 0; p.jv = 0; }
         }
-        const bob = Math.abs(Math.sin(t * 0.015 * p.spd * boost + p.ph)) * 7;
+        const bob = Math.abs(Math.sin(t * 0.015 * p.spd + p.ph)) * 7;
         const tilt = Math.sin(t * 0.02 + p.ph) * 4;
         p.el.style.transform = `translate3d(${p.x}px, ${-(bob + p.jy)}px, 0) scaleX(${p.dir === 1 ? -1 : 1}) rotate(${tilt}deg)`;
       }
