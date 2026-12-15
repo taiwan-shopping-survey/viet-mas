@@ -3,276 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mừng Anh Tẹ Dáng Sinh🎄🧧</title>
+  <title>Giáng Sinh Vui Vẻ Nhé Anh Tẹ! 🎄🧧</title>
   <style>
-    :root {
-      --bg-dark: #260307;
-      --bg-crimson: #5c0914;
-      --gold: #ffd166;
-      --gold-bright: #ffe699;
-      --red-packet: #d90429;
-      --jade: #2a9d8f;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
 
     body {
       min-height: 100vh;
       overflow-x: hidden;
-      background: radial-gradient(circle at top, #7a0c1b 0%, var(--bg-crimson) 45%, var(--bg-dark) 100%);
-      color: var(--gold-bright);
+      background: radial-gradient(circle at top, #850e1e 0%, #520711 50%, #240206 100%);
+      color: #ffe699;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       position: relative;
     }
 
-    /* Họa tiết chấm vàng truyền thống */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 209, 102, 0.12) 1.5px, transparent 1.5px);
-      background-size: 28px 28px;
+      background-image: radial-gradient(rgba(255, 209, 102, 0.14) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
       pointer-events: none;
-      z-index: 0;
     }
 
-    /* Đèn lồng bay nền */
-    .bg-lantern {
+    .lantern {
       position: fixed;
       font-size: 2rem;
-      opacity: 0.35;
-      animation: floatLantern 6s ease-in-out infinite;
+      opacity: 0.45;
+      animation: sway 5s ease-in-out infinite;
       pointer-events: none;
-      z-index: 0;
+    }
+    @keyframes sway {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-15px) rotate(6deg); }
     }
 
-    @keyframes floatLantern {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-18px) rotate(4deg); }
-    }
-
-    header {
-      text-align: center;
-      padding: 20px 16px 6px;
-      z-index: 10;
-    }
-
+    header { text-align: center; padding: 18px 14px 4px; z-index: 10; }
     h1 {
-      font-size: clamp(1.65rem, 4.5vw, 2.6rem);
-      color: var(--gold);
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 209, 102, 0.4);
-      letter-spacing: 0.4px;
+      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+      color: #ffd166;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6), 0 0 18px rgba(255,209,102,0.45);
     }
 
-    /* Khu vực chính */
-    .stage {
-      position: relative;
-      width: 100%;
-      max-width: 860px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 5;
-      padding: 0 12px;
-    }
-
-    /* Cây thông trắng xoay 3D */
-    #tree-stage {
+    /* Khu vực cây thông trắng xoay */
+    #tree-box {
       position: relative;
       width: 300px;
-      height: 345px;
-      margin-top: 2px;
+      height: 330px;
       display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 5;
     }
 
-    #white-tree-svg {
-      width: 280px;
-      height: 335px;
+    #tree-svg {
+      width: 270px;
+      height: 320px;
       z-index: 5;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 12px 22px rgba(0,0,0,0.6));
       overflow: visible;
     }
 
-    .tree-topper {
+    .topper {
       position: absolute;
-      top: -6px;
+      top: -4px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 2.5rem;
-      z-index: 20;
-      filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.9));
-      animation: topperPulse 1.8s ease-in-out infinite;
+      z-index: 25;
       cursor: pointer;
+      filter: drop-shadow(0 0 12px gold);
+      animation: pulse 1.6s ease-in-out infinite;
     }
-
-    @keyframes topperPulse {
-      0%, 100% { transform: translateX(-50%) scale(1) rotate(-5deg); }
-      50% { transform: translateX(-50%) scale(1.16) rotate(5deg); }
+    @keyframes pulse {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-6deg); }
+      50% { transform: translateX(-50%) scale(1.18) rotate(6deg); }
     }
 
     .ornament {
       position: absolute;
       transform: translate(-50%, -50%);
       cursor: pointer;
-      transition: filter 0.15s;
       line-height: 1;
     }
 
-    .ornament:hover {
-      filter: brightness(1.25) drop-shadow(0 0 8px gold);
-    }
-
-    /* Nút điều khiển */
+    /* Nút bấm */
     .controls {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin: 8px 0 14px;
+      margin: 6px 12px 14px;
       z-index: 20;
     }
 
     button {
       background: linear-gradient(180deg, #e63946 0%, #9e0b1c 100%);
-      color: var(--gold-bright);
-      border: 2px solid var(--gold);
+      color: #ffe699;
+      border: 2px solid #ffd166;
       border-radius: 999px;
-      padding: 9px 17px;
+      padding: 9px 16px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      transition: transform 0.12s;
     }
+    button:active { transform: scale(0.95); }
 
-    button:hover {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 6px 16px rgba(255, 209, 102, 0.35);
-    }
-
-    button:active {
-      transform: translateY(1px) scale(0.98);
-    }
-
-    /* Bàn tiệc chọn món */
-    .feast-wrapper {
-      width: 100%;
-      max-width: 740px;
-      background: linear-gradient(180deg, #7f0917 0%, #4a040d 100%);
-      border: 3px solid var(--gold);
-      border-radius: 24px;
-      padding: 14px 16px 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 209, 102, 0.15);
+    /* Khung chọn món */
+    .menu-box {
+      width: calc(100% - 24px);
+      max-width: 720px;
+      background: linear-gradient(180deg, #7f0917 0%, #48040c 100%);
+      border: 3px solid #ffd166;
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6);
       text-align: center;
-      position: relative;
-      z-index: 12;
-      margin-bottom: 105px;
+      z-index: 15;
+      margin-bottom: 115px;
     }
 
-    .feast-title {
+    .menu-title {
       font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--gold);
+      font-weight: 800;
+      color: #ffd166;
       margin-bottom: 12px;
-      letter-spacing: 0.3px;
     }
 
-    .feast-grid {
+    .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-
     @media (min-width: 600px) {
-      .feast-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .menu-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
-    .dish-card {
-      background: rgba(38, 3, 7, 0.68);
-      border: 1.5px solid rgba(255, 209, 102, 0.55);
+    .dish {
+      background: rgba(36, 2, 6, 0.72);
+      border: 1.5px solid rgba(255, 209, 102, 0.6);
       border-radius: 16px;
-      padding: 10px 8px 9px;
+      padding: 10px 6px;
       cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.15s, border-color 0.15s;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-
-    .dish-card:hover {
-      transform: translateY(-5px) scale(1.04);
-      border-color: var(--gold-bright);
-      background: rgba(120, 12, 27, 0.85);
+    .dish:hover, .dish:active {
+      transform: translateY(-4px) scale(1.03);
+      border-color: #fff;
+      background: rgba(130, 12, 28, 0.88);
     }
+    .dish svg { width: 72px; height: 60px; margin-bottom: 6px; }
+    .dish-name { font-weight: 800; font-size: 0.96rem; color: #ffe699; }
+    .dish-note { font-size: 0.74rem; color: #ffb3c1; margin-top: 2px; }
 
-    .dish-card svg {
-      width: 74px;
-      height: 62px;
-      margin-bottom: 6px;
-    }
-
-    .dish-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--gold-bright);
-    }
-
-    .dish-sub {
-      font-size: 0.74rem;
-      color: #ffb3c1;
-      margin-top: 2px;
-    }
-
-    /* Sân chạy của Golden, Dachshund & Mèo chân thấp */
-    #pet-arena {
+    /* Đàn chó mèo chạy dưới sàn */
+    #pet-floor {
       position: fixed;
       bottom: 0;
       left: 0;
       width: 100%;
-      height: 120px;
+      height: 115px;
       pointer-events: none;
       z-index: 30;
       overflow: hidden;
     }
-
-    .floor-runner {
+    .carpet {
       position: absolute;
       bottom: 0;
       width: 100%;
-      height: 18px;
+      height: 16px;
       background: linear-gradient(90deg, #8b0000, #c1121f, #8b0000);
-      border-top: 2px solid var(--gold);
+      border-top: 2px solid #ffd166;
     }
-
     .pet {
       position: absolute;
-      bottom: 14px;
+      bottom: 12px;
       cursor: pointer;
       pointer-events: auto;
       will-change: transform;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
     }
-
-    .pet-bubble {
+    .bubble {
       position: absolute;
-      bottom: 58px;
+      bottom: 54px;
       left: 50%;
       transform: translateX(-50%);
       background: #fff3b0;
@@ -283,154 +203,390 @@
       border-radius: 10px;
       border: 1.5px solid #d90429;
       white-space: nowrap;
-      pointer-events: none;
-      animation: popUp 1.7s forwards;
-      z-index: 40;
+      animation: fadeBubble 1.7s forwards;
     }
-
-    @keyframes popUp {
-      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
-      15% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
-      80% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -16px) scale(0.9); }
+    @keyframes fadeBubble {
+      0% { opacity: 0; transform: translate(-50%, 6px); }
+      15% { opacity: 1; transform: translate(-50%, 0); }
+      85% { opacity: 1; transform: translate(-50%, -8px); }
+      100% { opacity: 0; transform: translate(-50%, -14px); }
     }
 
     /* Mưa đồ ăn */
-    #food-rain-layer {
+    #rain-box { position: fixed; inset: 0; pointer-events: none; z-index: 80; overflow: hidden; }
+    .drop {
       position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 80;
-      overflow: hidden;
+      top: -65px;
+      animation: fallDown linear forwards;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
     }
-
-    .rain-drop {
-      position: fixed;
-      top: -70px;
-      pointer-events: none;
-      will-change: transform;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
-      animation: foodFall linear forwards;
-    }
-
-    @keyframes foodFall {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(var(--drift), 112vh, 0) rotate(var(--rot));
-        opacity: 0.2;
-      }
+    @keyframes fallDown {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate3d(var(--dx), 112vh, 0) rotate(var(--rot)); opacity: 0; }
     }
 
     /* Thông báo nổi */
     #toast {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-130px);
-      background: linear-gradient(135deg, #d90429 0%, #8d0801 100%);
-      color: var(--gold-bright);
-      border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, #d90429, #8d0801);
+      color: #ffe699;
+      border: 2.5px solid #ffd166;
       border-radius: 16px;
-      padding: 12px 22px;
+      padding: 11px 20px;
       font-weight: 700;
-      font-size: 0.98rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      font-size: 0.96rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.7);
       z-index: 100;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s ease;
       text-align: center;
       max-width: 92vw;
     }
-
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .floating-heart {
-      position: fixed;
-      font-size: 1.4rem;
-      pointer-events: none;
-      z-index: 90;
-      animation: heartRise 1.3s ease-out forwards;
-    }
-
-    @keyframes heartRise {
-      0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-85px) scale(1.4); }
-    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <!-- Đèn lồng & bao lì xì nền -->
-  <div class="bg-lantern" style="top: 8%; left: 6%;">🏮</div>
-  <div class="bg-lantern" style="top: 14%; right: 8%; animation-delay: 1.5s;">🏮</div>
-  <div class="bg-lantern" style="top: 42%; left: 4%; animation-delay: 3s;">🧧</div>
-  <div class="bg-lantern" style="top: 38%; right: 5%; animation-delay: 2.2s;">🍊</div>
+  <div class="lantern" style="top:7%; left:6%;">🏮</div>
+  <div class="lantern" style="top:13%; right:7%; animation-delay:1.5s;">🏮</div>
+  <div class="lantern" style="top:40%; left:4%; animation-delay:2.5s;">🧧</div>
+  <div class="lantern" style="top:36%; right:5%; animation-delay:1s;">🍊</div>
 
-  <div id="food-rain-layer"></div>
+  <div id="rain-box"></div>
   <div id="toast">🎄 Chúc mừng Giáng Sinh anh Tẹ!</div>
 
   <header>
     <h1>Giáng Sinh Vui Vẻ Nhé Anh Tẹ! 🎄🧧</h1>
   </header>
 
-  <main class="stage">
-    <!-- Cây thông trắng xoay 3D -->
-    <div id="tree-stage">
-      <div class="tree-topper" title="Bấm nhận lời chúc!" onclick="celebrateTree()">🪷</div>
+  <!-- Cây thông trắng xoay 3D -->
+  <div id="tree-box">
+    <div class="topper" onclick="wishTree()">🪷</div>
+    <svg id="tree-svg" viewBox="0 0 280 330">
+      <defs>
+        <linearGradient id="wGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#dee2e6" />
+          <stop offset="50%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#ced4da" />
+        </linearGradient>
+      </defs>
+      <polygon points="112,282 168,282 160,324 120,324" fill="#c1121f" stroke="#ffd166" stroke-width="3" />
+      <rect x="108" y="276" width="64" height="8" rx="4" fill="#ffd166" />
+      <g id="tree-tiers">
+        <polygon points="140,140 30,276 250,276" fill="url(#wGrad)" />
+        <polygon points="140,92 48,218 232,218" fill="url(#wGrad)" />
+        <polygon points="140,50 68,158 212,158" fill="url(#wGrad)" />
+        <polygon points="140,16 92,98 188,98" fill="url(#wGrad)" />
+      </g>
+      <path id="ridge1" d="M140,18 Q115,145 90,275" fill="none" stroke="#adb5bd" stroke-width="2.5" opacity="0.7" />
+      <path id="ridge2" d="M140,18 Q165,145 190,275" fill="none" stroke="#adb5bd" stroke-width="2.5" opacity="0.7" />
+    </svg>
+    <div id="ornaments"></div>
+  </div>
 
-      <svg id="white-tree-svg" viewBox="0 0 280 340">
-        <defs>
-          <linearGradient id="snowWhite" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#e9ecef" />
-            <stop offset="45%" stop-color="#ffffff" />
-            <stop offset="100%" stop-color="#dee2e6" />
-          </linearGradient>
-          <linearGradient id="goldPot" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#b5171e" />
-            <stop offset="50%" stop-color="#e63946" />
-            <stop offset="100%" stop-color="#9e0b1c" />
-          </linearGradient>
-        </defs>
+  <!-- 3 Nút điều khiển -->
+  <div class="controls">
+    <button id="spin-btn" onclick="toggleSpin()">😌 Xoay: Chill Chill</button>
+    <button onclick="zoomies()">🐾 Thả Đàn Boss Chạy Loạn</button>
+    <button id="music-btn" onclick="toggleMusic()">🎶 Nhạc: Tắt</button>
+  </div>
 
-        <!-- Chậu cây đỏ vàng -->
-        <polygon points="112,292 168,292 160,334 120,334" fill="url(#goldPot)" stroke="#ffd166" stroke-width="3" />
-        <rect x="108" y="286" width="64" height="8" rx="4" fill="#ffd166" />
+  <!-- Chọn 1 món anh muốn ăn -->
+  <section class="menu-box">
+    <div class="menu-title">🥢 Chọn 1 món anh muốn ăn 🥢</div>
+    <div class="menu-grid">
+      <!-- Bún Đậu -->
+      <div class="dish" onclick="rainFood('bundau')">
+        <svg viewBox="0 0 80 64">
+          <circle cx="40" cy="33" r="25" fill="#e9c46a" stroke="#bc6c25" stroke-width="2.5"/>
+          <ellipse cx="40" cy="33" rx="19" ry="15" fill="#2b9348"/>
+          <rect x="26" y="23" width="11" height="8" rx="2" fill="#fff"/>
+          <rect x="27" y="33" width="11" height="8" rx="2" fill="#f8f9fa"/>
+          <rect x="41" y="22" width="10" height="8" rx="2" fill="#f77f00"/>
+          <rect x="42" y="32" width="10" height="8" rx="2" fill="#f77f00"/>
+          <circle cx="39" cy="43" r="5.5" fill="#7209b7" stroke="#ffd166" stroke-width="1.5"/>
+        </svg>
+        <div class="dish-name">Bún Đậu</div>
+        <div class="dish-note">Full topping mắm tôm</div>
+      </div>
 
-        <!-- Tán cây thông trắng tinh -->
-        <polygon points="140,145 32,286 248,286" fill="url(#snowWhite)" stroke="#f8f9fa" stroke-width="2" />
-        <polygon points="140,95 48,225 232,225" fill="url(#snowWhite)" stroke="#f8f9fa" stroke-width="2" />
-        <polygon points="140,52 68,162 212,162" fill="url(#snowWhite)" stroke="#f8f9fa" stroke-width="2" />
-        <polygon points="140,18 92,102 188,102" fill="url(#snowWhite)" stroke="#f8f9fa" stroke-width="2" />
+      <!-- Bún Bò Huế -->
+      <div class="dish" onclick="rainFood('bunbo')">
+        <svg viewBox="0 0 80 64">
+          <path d="M12,28 Q12,55 40,55 Q68,55 68,28 Z" fill="#d90429" stroke="#ffd166" stroke-width="2.5"/>
+          <ellipse cx="40" cy="28" rx="28" ry="8" fill="#e85d04" stroke="#ffd166" stroke-width="2"/>
+          <path d="M22,27 Q35,33 56,26" stroke="#fff" stroke-width="2.5" fill="none"/>
+          <ellipse cx="33" cy="27" rx="5.5" ry="3" fill="#9e2a2b"/>
+          <circle cx="47" cy="28" r="4" fill="#f48c06"/>
+          <line x1="25" y1="10" x2="65" y2="23" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="28" y1="5" x2="67" y2="19" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="dish-name">Bún Bò Huế</div>
+        <div class="dish-note">Nóng hổi đậm đà</div>
+      </div>
 
-        <!-- Đường vân tuyết tạo hiệu ứng xoay 3D -->
-        <path id="spin-ridge-1" d="M140,20 Q120,150 95,285" fill="none" stroke="#ced4da" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
-        <path id="spin-ridge-2" d="M140,20 Q165,150 185,285" fill="none" stroke="#ced4da" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
-      </svg>
+      <!-- Thịt Nướng -->
+      <div class="dish" onclick="rainFood('thitnuong')">
+        <svg viewBox="0 0 80 64">
+          <line x1="14" y1="50" x2="64" y2="13" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+          <line x1="22" y1="55" x2="70" y2="20" stroke="#ffd166" stroke-width="3" stroke-linecap="round"/>
+          <rect x="25" y="27" width="13" height="9" rx="4" transform="rotate(-35 31 31)" fill="#9e2a2b" stroke="#f77f00" stroke-width="1.5"/>
+          <rect x="37" y="18" width="13" height="9" rx="4" transform="rotate(-35 43 22)" fill="#bb3e03" stroke="#fcbf49" stroke-width="1.5"/>
+          <rect x="35" y="34" width="13" height="9" rx="4" transform="rotate(-35 41 38)" fill="#9e2a2b" stroke="#f77f00" stroke-width="1.5"/>
+          <rect x="47" y="25" width="13" height="9" rx="4" transform="rotate(-35 53 29)" fill="#bb3e03" stroke="#fcbf49" stroke-width="1.5"/>
+        </svg>
+        <div class="dish-name">Thịt Nướng</div>
+        <div class="dish-note">Thơm lừng xém cạnh</div>
+      </div>
 
-      <!-- Đồ trang trí phong cách Á Đông quay quanh cây -->
-      <div id="ornament-layer"></div>
+      <!-- Cà Phê -->
+      <div class="dish" onclick="rainFood('caphe')">
+        <svg viewBox="0 0 80 64">
+          <polygon points="26,14 54,14 50,55 30,55" fill="#582f0e" stroke="#ffd166" stroke-width="2.2"/>
+          <polygon points="29,43 51,43 50,55 30,55" fill="#fff3b0"/>
+          <rect x="33" y="20" width="6" height="6" rx="1.5" fill="rgba(255,255,255,0.45)"/>
+          <rect x="42" y="25" width="6" height="6" rx="1.5" fill="rgba(255,255,255,0.45)"/>
+          <line x1="47" y1="5" x2="39" y2="40" stroke="#e63946" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="dish-name">Cà Phê</div>
+        <div class="dish-note">Tỉnh táo yêu em</div>
+      </div>
     </div>
+  </section>
 
-    <!-- Nút điều khiển -->
-    <div class="controls">
-      <button id="spin-btn" onclick="toggleSpinMode()">😌 Xoay: Chill Chill</button>
-      <button onclick="triggerZoomies()">🐾 Thả Đàn Boss Chạy Loạn</button>
-      <button id="music-btn" onclick="toggleMusic()">🎶 Nhạc: Tắt</button>
-    </div>
+  <!-- Sân chạy của Golden, Dachshund & Mèo chân thấp -->
+  <div id="pet-floor"><div class="carpet"></div></div>
 
-    <!-- Menu Chọn Món -->
-    <section class="feast-wrapper">
-      <div class="feast-title">🥢 Chọn 1 món anh muốn ăn 🥢</div>
-      <div class="feast-grid">
-        <!-- 1. Bún Đậu -->
-        <div class="dish-card" onclick="orderDish(event, 'bundau')">
-          <svg viewBox="0 0 84 68">
-            <!-- Mẹt tre -->
-            <circle cx="42" cy="35" r="27" fill="#d4a373" stroke="#faedcd" stroke-width="2.5" />
-            <circle cx="42" cy="35" r="23" fill="#e9c46a" stroke="#bc6c25" stroke-width="1" />
+  <script>
+    // 1. CÂY THÔNG TRẮNG XOAY + ĐỒ TRANG TRÍ Á ĐÔNG
+    const icons = ["🧧", "🏮", "🍊", "🪙", "🧧", "🏮", "🍊", "🎐"];
+    const ornBox = document.getElementById("ornaments");
+    const ornList = [];
+
+    for (let i = 0; i < 24; i++) {
+      const p = (i + 0.8) / 25;
+      const el = document.createElement("div");
+      el.className = "ornament";
+      el.textContent = icons[i % icons.length];
+      el.onclick = wishTree;
+      ornBox.appendChild(el);
+      ornList.push({ el, a0: i * 2.4, r: 18 + p * 90, y: 38 + p * 228 });
+    }
+
+    const modes = [
+      { text: "😌 Xoay: Chill Chill", speed: 0.025 },
+      { text: "🪩 Xoay: Party Mode", speed: 0.15 }
+    ];
+    let modeIdx = 0;
+    let angle = 0;
+    const r1 = document.getElementById("ridge1");
+    const r2 = document.getElementById("ridge2");
+    const tiers = document.getElementById("tree-tiers");
+
+    function toggleSpin() {
+      modeIdx = (modeIdx + 1) % modes.length;
+      document.getElementById("spin-btn").textContent = modes[modeIdx].text;
+      if (modeIdx === 1) toast("🪩 Party Mode! Cây thông quẩy siêu tốc!");
+    }
+
+    function wishTree() {
+      const w = [
+        "🎄 Chúc anh Tẹ Giáng Sinh vui vẻ, lúc nào cũng cười tươi nha!",
+        "🧧 Noel này có anh Tẹ là món quà xịn nhất rồi!",
+        "✨ Chúc anh Tẹ ăn ngon ngủ kỹ, cưng chiều em suốt năm mới!"
+      ];
+      toast(w[Math.floor(Math.random() * w.length)]);
+    }
+
+    // 2. MƯA ĐỒ ĂN KHI CHỌN MÓN
+    const FOODS = {
+      bundau: {
+        msg: "🥢 Chốt đơn Bún Đậu! Mưa đậu rán & bún lá đổ bộ cho anh Tẹ!",
+        items: ["🥢", "🥬", "🧈", "🥒", `<svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#e9c46a"/><ellipse cx="20" cy="20" rx="13" ry="10" fill="#2b9348"/><rect x="12" y="13" width="7" height="6" fill="#fff"/><rect x="21" y="13" width="7" height="6" fill="#f77f00"/><circle cx="20" cy="25" r="4" fill="#7209b7"/></svg>`]
+      },
+      bunbo: {
+        msg: "🍜 Chốt đơn Bún Bò Huế! Nóng hổi thơm lừng cho anh Tẹ nha!",
+        items: ["🍜", "🥩", "🌶️", "🌿", `<svg width="34" height="34" viewBox="0 0 40 40"><path d="M5,16 Q5,34 20,34 Q35,34 35,16 Z" fill="#d90429" stroke="#ffd166" stroke-width="2"/><ellipse cx="20" cy="16" rx="15" ry="5" fill="#e85d04"/></svg>`]
+      },
+      thitnuong: {
+        msg: "🍖 Chốt đơn Thịt Nướng! Xiên thịt xém cạnh thơm phức đây anh ơi!",
+        items: ["🍖", "🍢", "🥩", "🔥", `<svg width="34" height="34" viewBox="0 0 40 40"><line x1="6" y1="34" x2="34" y2="6" stroke="#ffd166" stroke-width="3"/><rect x="13" y="17" width="11" height="8" rx="3" transform="rotate(-45 18 21)" fill="#bb3e03"/></svg>`]
+      },
+      caphe: {
+        msg: "🧋 Chốt đơn Cà Phê! Nạp năng lượng yêu đời cho anh Tẹ nè!",
+        items: ["🧋", "☕", "🧊", "🤎", `<svg width="32" height="34" viewBox="0 0 36 40"><polygon points="10,7 26,7 24,35 12,35" fill="#582f0e" stroke="#ffd166" stroke-width="2"/><polygon points="11.5,27 24.5,27 24,35 12,35" fill="#fff3b0"/></svg>`]
+      }
+    };
+
+    function rainFood(key) {
+      const f = FOODS[key];
+      toast(f.msg);
+      const box = document.getElementById("rain-box");
+      for (let i = 0; i < 38; i++) {
+        const d = document.createElement("div");
+        d.className = "drop";
+        const item = f.items[i % f.items.length];
+        d.innerHTML = item.startsWith("<") ? item : `<span style="font-size:30px">${item}</span>`;
+        const dur = 1.8 + Math.random() * 1.3;
+        const del = Math.random() * 0.7;
+        d.style.left = `${Math.random() * (window.innerWidth - 36)}px`;
+        d.style.setProperty("--dx", `${(Math.random() - 0.5) * 90}px`);
+        d.style.setProperty("--rot", `${(Math.random() - 0.5) * 360}deg`);
+        d.style.animationDuration = `${dur}s`;
+        d.style.animationDelay = `${del}s`;
+        box.appendChild(d);
+        setTimeout(() => d.remove(), (dur + del + 0.2) * 1000);
+      }
+    }
+
+    // 3. CHÓ GOLDEN, DACHSHUND & MÈO CHÂN THẤP CHẠY LOẠN
+    const BREEDS = [
+      {
+        quotes: ["Gâu gâu! Yêu anh Tẹ nhất 💛", "Cho Golden ăn ké với anh ơi!", "Noel vui vẻ nha anh Tẹ 🐾"],
+        svg: `<svg width="70" height="52" viewBox="0 0 70 52"><path d="M54,27 Q66,17 63,10" stroke="#f4a261" stroke-width="5.5" stroke-linecap="round" fill="none"/><rect x="21" y="36" width="6" height="12" rx="3" fill="#e09f3e"/><rect x="44" y="36" width="6" height="12" rx="3" fill="#e09f3e"/><rect x="17" y="22" width="37" height="18" rx="9" fill="#f6bd60" stroke="#bc6c25" stroke-width="1.5"/><circle cx="16" cy="17" r="10.5" fill="#f6bd60" stroke="#bc6c25" stroke-width="1.5"/><ellipse cx="8" cy="20" rx="5.5" ry="4" fill="#ffe599"/><circle cx="4.5" cy="18.5" r="2" fill="#222"/><ellipse cx="21" cy="19" rx="4" ry="7.5" fill="#d48c2a"/><circle cx="12.5" cy="14.5" r="1.7" fill="#111"/><path d="M7,23 Q9,27 11,23" fill="#ff758f"/></svg>`
+      },
+      {
+        quotes: ["Chân ngắn nhưng chạy hơi nhanh nha 🌭", "Lạp xưởng chúc anh Tẹ Noel ấm áp!", "Cho xúc xích xin miếng thịt nướng!"],
+        svg: `<svg width="84" height="44" viewBox="0 0 84 44"><path d="M70,23 Q80,16 79,11" stroke="#582f0e" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="23" y="31" width="5" height="9" rx="2.5" fill="#7f4f24"/><rect x="60" y="31" width="5" height="9" rx="2.5" fill="#7f4f24"/><rect x="18" y="20" width="53" height="14" rx="7" fill="#6f3718" stroke="#3d1e0d" stroke-width="1.5"/><ellipse cx="15" cy="17" rx="10" ry="8" fill="#6f3718" stroke="#3d1e0d" stroke-width="1.5"/><ellipse cx="6.5" cy="19" rx="6" ry="3.8" fill="#a45a2a"/><circle cx="2" cy="18" r="2" fill="#111"/><ellipse cx="19" cy="20" rx="3.8" ry="8" fill="#4a220d"/><circle cx="11.5" cy="14.5" r="1.6" fill="#111"/></svg>`
+      },
+      {
+        quotes: ["Meo meo~ Mèo chân thấp đáng yêu nhất 🐾", "Mèo lùn chúc anh Tẹ Giáng Sinh vui!", "Chọn món ăn đi anh Tẹ ơi meooo~"],
+        svg: `<svg width="68" height="46" viewBox="0 0 68 46"><path d="M53,25 Q64,13 58,6" stroke="#f4a261" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="21" y="34" width="5" height="7.5" rx="2.5" fill="#fff" stroke="#d4a373"/><rect x="44" y="34" width="5" height="7.5" rx="2.5" fill="#fff" stroke="#d4a373"/><rect x="17" y="20" width="37" height="16" rx="8" fill="#fff8f0" stroke="#d4a373" stroke-width="1.5"/><ellipse cx="38" cy="23" rx="9" ry="4.5" fill="#f4a261"/><circle cx="16" cy="17" r="10" fill="#fff8f0" stroke="#d4a373" stroke-width="1.5"/><polygon points="9,10 12,2 17,8" fill="#f4a261"/><polygon points="17,8 22,2 24,10" fill="#fff8f0"/><circle cx="12" cy="16" r="1.9" fill="#111"/><polygon points="7,18.5 10,18.5 8.5,20.5" fill="#ff758f"/></svg>`
+      }
+    ];
+
+    const floor = document.getElementById("pet-floor");
+    const pets = [];
+    let boost = 1;
+
+    function addPet(i) {
+      const b = BREEDS[i % BREEDS.length];
+      const el = document.createElement("div");
+      el.className = "pet";
+      el.innerHTML = b.svg;
+      floor.appendChild(el);
+      const p = {
+        el, quotes: b.quotes,
+        x: Math.random() * Math.max(160, window.innerWidth - 90),
+        dir: Math.random() > 0.5 ? 1 : -1,
+        spd: 1.8 + Math.random() * 1.8,
+        ph: Math.random() * 6,
+        jy: 0, jv: 0
+      };
+      el.onclick = () => {
+        p.jv = 11;
+        p.dir *= -1;
+        const old = el.querySelector(".bubble");
+        if (old) old.remove();
+        const bub = document.createElement("div");
+        bub.className = "bubble";
+        bub.textContent = p.quotes[Math.floor(Math.random() * p.quotes.length)];
+        el.appendChild(bub);
+        setTimeout(() => bub.remove(), 1700);
+      };
+      pets.push(p);
+    }
+
+    for (let i = 0; i < 6; i++) addPet(i);
+
+    function zoomies() {
+      boost = 2.6;
+      if (pets.length < 9) { addPet(pets.length); addPet(pets.length + 1); }
+      pets.forEach((p, idx) => { p.jv = 7 + (idx % 5); });
+      toast("🐾 Đàn Golden, Dachshund & Mèo chân thấp đang chạy loạn!");
+      setTimeout(() => { boost = 1; }, 4500);
+    }
+
+    // 4. THÔNG BÁO NỔI
+    let tmr;
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(tmr);
+      tmr = setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    // 5. NHẠC JINGLE BELLS (TƯƠNG THÍCH CẢ ĐIỆN THOẠI & MÁY TÍNH)
+    let ctx = null, playing = false, songTmr = null, step = 0;
+    // Giai điệu Jingle Bells (tần số Hz, 0 = nghỉ)
+    const jingle = [
+      659,659,659,0, 659,659,659,0, 659,784,523,587,659,0,0,0,
+      698,698,698,698, 698,659,659,659, 659,587,587,659,587,0,784,0
+    ];
+
+    function toggleMusic() {
+      const btn = document.getElementById("music-btn");
+      if (!playing) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === "suspended") ctx.resume();
+        playing = true;
+        btn.textContent = "🎶 Nhạc: Bật";
+        toast("🎶 Đang phát nhạc Giáng Sinh Jingle Bells!");
+        songTmr = setInterval(() => {
+          const freq = jingle[step % jingle.length];
+          if (freq > 0) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.08, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.28);
+          }
+          step++;
+        }, 240);
+      } else {
+        playing = false;
+        clearInterval(songTmr);
+        btn.textContent = "🎶 Nhạc: Tắt";
+      }
+    }
+
+    // VÒNG LẶP CHUYỂN ĐỘNG
+    function loop(t) {
+      angle += modes[modeIdx].speed;
+      const sx = 0.88 + Math.abs(Math.cos(angle)) * 0.14;
+      tiers.setAttribute("transform", `translate(140,0) scale(${sx},1) translate(-140,0)`);
+      const x1 = 140 + Math.sin(angle) * 56;
+      const x2 = 140 + Math.sin(angle + Math.PI) * 56;
+      r1.setAttribute("d", `M140,18 Q${(140 + x1) / 2},145 ${x1},275`);
+      r2.setAttribute("d", `M140,18 Q${(140 + x2) / 2},145 ${x2},275`);
+
+      for (const o of ornList) {
+        const a = o.a0 + angle;
+        const z = Math.cos(a);
+        const sc = 0.72 + (z + 1) * 0.24;
+        o.el.style.left = `${150 + Math.sin(a) * o.r}px`;
+        o.el.style.top = `${o.y}px`;
+        o.el.style.fontSize = `${22 * sc}px`;
+        o.el.style.zIndex = z > 0 ? "15" : "2";
+        o.el.style.opacity = z > -0.2 ? "1" : "0.45";
+      }
+
+      const maxX = window.innerWidth - 80;
+      for (const p of pets) {
+        p.x += p.dir * p.spd * boost;
+        if (p.x <= 4) { p.x = 4; p.dir = 1; }
+        else if (p.x >= maxX) { p.x = maxX; p.dir = -1; }
+        if (p.jy > 0 || p.jv !== 0) {
+          p.jy += p.jv;
+          p.jv -= 0.85;
+          if (p.jy <= 0) { p.jy = 0; p.jv = 0; }
+        }
+        const bob = Math.abs(Math.sin(t * 0.015 * p.spd * boost + p.ph)) * 7;
+        const tilt = Math.sin(t * 0.02 + p.ph) * 4;
+        p.el.style.transform = `translate3d(${p.x}px, ${-(bob + p.jy)}px, 0) scaleX(${p.dir === 1 ? -1 : 1}) rotate(${tilt}deg)`;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
